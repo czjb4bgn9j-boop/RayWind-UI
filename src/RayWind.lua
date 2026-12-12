@@ -183,6 +183,7 @@ end
 function RayWind:CreateTab(name, icon)
     assert(self.Main, "Call CreateWindow before CreateTab")
     local tab = {Name = name or "Tab", Sections = {}}
+    local owner, selfTheme = self, self.Theme
     local button = make("TextButton", {
         Text = (icon and (icon .. "  ") or "") .. tab.Name,
         TextSize = 12, Font = self.Theme.Font, TextColor3 = self.Theme.Muted,
