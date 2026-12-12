@@ -242,6 +242,7 @@ function RayWind:CreateTab(name, icon)
     connect(self,button.MouseLeave,function() if self.ActiveTab~=tab then tween(button,{BackgroundTransparency=1}) end end)
     if #self._tabs==1 then activate() end
 
+    local selfWindow = self
     function tab:CreateSection(title)
         local section={}
         local card=make("Frame",{BackgroundColor3=selfWindow.Theme.Surface,BorderSizePixel=0,Size=UDim2.new(1,0,0,50),AutomaticSize=Enum.AutomaticSize.Y},page)
@@ -416,7 +417,6 @@ function RayWind:CreateTab(name, icon)
         return section
     end
 
-    local selfWindow=self
     return tab
 end
 
