@@ -1,50 +1,48 @@
-# RayWind UI
+# RayWind UI X
 
-A lightweight, original Roblox Luau interface framework.
+RayWind UI X is the next major version of the RayWind Roblox Luau interface library.
 
-## Load
-
-This repository must be public for Roblox clients to download the raw source without GitHub authentication. Once public:
+## Loader
 
 ```lua
-local RayWind = loadstring(game:HttpGet(
-    "https://raw.githubusercontent.com/czjb4bgn9j-boop/RayWind-UI/main/src/RayWind.lua"
-))()
+local RayWind = loadstring(game:HttpGet("https://raw.githubusercontent.com/czjb4bgn9j-boop/RayWind-UI/main/src/RayWindX.lua"))()
 ```
 
 ## Quick start
 
-```lua
-local Window = RayWind:CreateWindow({
-    Title = "My Hub",
-    Subtitle = "Powered by RayWind",
-})
+See [examples/RayWindX.lua](examples/RayWindX.lua).
 
-local Main = Window:CreateTab("Main", "🏠")
-local Section = Main:CreateSection("General")
+## Features
 
-Section:CreateButton({
-    Name = "Test Button",
-    Callback = function()
-        RayWind:Notify({Title = "RayWind", Content = "It works!"})
-    end,
-})
-```
+- Animated draggable window with mouse/touch support
+- Responsive scaling for smaller screens
+- 10 built-in themes: Midnight, Ocean, Crimson, Emerald, Violet, Light, Rose, Amber, Graphite, Neon
+- Font presets: Gotham, GothamMedium, GothamBold, SourceSans, SourceSansBold, Code, Arcade, SciFi
+- Tabs and sections
+- Buttons, labels, paragraphs, dividers
+- Toggles, sliders, dropdowns, text inputs, keybinds, color pickers
+- Loading overlay and toast notifications
+- Runtime theme/font switching
+- Callback error isolation and connection cleanup
+- No external UI-library dependency
 
-## Components
+## API
 
-- `CreateWindow({Title, Subtitle, Size, Theme, Parent})`
-- `CreateTab(name, icon)`
-- `CreateSection(name)`
-- `CreateButton({Name, Callback})`
-- `CreateToggle({Name, CurrentValue, Callback})`
-- `CreateSlider({Name, Range, CurrentValue, Callback})`
-- `CreateDropdown({Name, Options, CurrentOption, Callback})`
-- `CreateInput({PlaceholderText, Default, Callback})`
-- `RayWind:Notify({Title, Content, Duration})`
-- `RayWind:SetTheme({Accent = Color3.fromRGB(...)})`
-- `RayWind:Destroy()`
+- `RayWind:CreateWindow(options)`
+- `Window:CreateTab(name, icon)`
+- `Tab:CreateSection(title)`
+- `Section:CreateButton({Name, Callback})`
+- `Section:CreateToggle({Name, CurrentValue, Callback})`
+- `Section:CreateSlider({Name, Range, Increment, CurrentValue, Callback})`
+- `Section:CreateDropdown({Name, Options, CurrentOption, Callback})`
+- `Section:CreateInput({Default, PlaceholderText, Callback})`
+- `Section:CreateKeybind({Name, CurrentKey, Callback, Changed})`
+- `Section:CreateColorPicker({Name, Color, Callback})`
+- `Window:SetTheme("Ocean")`, `Window:SetFont("GothamBold")`
+- `Window:Notify({Title, Content, Duration})`
+- `Window:ShowLoading({Title, Status, Duration})`
+- `Window:Destroy()`
 
 ## Notes
 
-This is a starter release. Test in a Roblox experience you own. Executor-specific APIs such as `loadstring`, `game:HttpGet`, and `gethui` are not standard Roblox client APIs and may not be available in every environment.
+This is a source release, not a claim of live Roblox runtime testing. Test in a controlled Roblox Studio experience first. The library creates UI only; it does not provide executor functionality or bypass Roblox security.
